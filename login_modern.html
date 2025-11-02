@@ -3,825 +3,601 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Incident Management System</title>
-    <link rel="stylesheet" href="/modern-framework.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>IncidentPro - Sign In</title>
     <style>
-        /* Login Page Specific Styles */
-        .login-layout {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: linear-gradient(135deg, #f0f9ff, #f8fafc);
-            align-items: center;
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --surface-light: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius: 0.5rem;
+            --radius-lg: 0.75rem;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        .login-hero {
-            background: linear-gradient(135deg, #2563eb, #1e40af);
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-container {
+            background: var(--background);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* Left Panel - Branding */
+        .login-left {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            padding: var(--spacing-8);
-            color: white;
             position: relative;
             overflow: hidden;
         }
 
-        .login-hero::before {
+        .login-left::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
-            opacity: 0.3;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.1;
         }
 
-        .hero-content {
-            text-align: center;
+        .logo-section {
+            position: relative;
             z-index: 1;
-            max-width: 400px;
         }
 
-        .hero-logo {
-            font-size: 4rem;
-            margin-bottom: var(--spacing-4);
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .hero-title {
-            font-size: var(--font-size-3xl);
-            font-weight: var(--font-weight-bold);
-            margin-bottom: var(--spacing-3);
-            line-height: var(--line-height-tight);
-        }
-
-        .hero-subtitle {
-            font-size: var(--font-size-lg);
-            opacity: 0.9;
-            line-height: var(--line-height-relaxed);
-            margin-bottom: var(--spacing-6);
-        }
-
-        .hero-features {
-            display: grid;
-            gap: var(--spacing-3);
-            text-align: left;
-        }
-
-        .hero-feature {
+        .logo {
             display: flex;
             align-items: center;
-            gap: var(--spacing-3);
-            padding: var(--spacing-3);
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius-lg);
-            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
         }
 
-        .hero-feature-icon {
-            font-size: var(--font-size-xl);
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 1rem;
         }
 
-        .login-form-section {
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .welcome-text h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-text p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .feature-icon {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.25rem;
+        }
+
+        /* Right Panel - Form */
+        .login-right {
+            padding: 3rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            padding: var(--spacing-8);
-            background: white;
-            min-height: 100vh;
-        }
-
-        .login-form-container {
-            width: 100%;
-            max-width: 400px;
         }
 
         .login-header {
             text-align: center;
-            margin-bottom: var(--spacing-8);
+            margin-bottom: 2rem;
         }
 
-        .login-title {
-            font-size: var(--font-size-2xl);
-            font-weight: var(--font-weight-bold);
-            color: var(--gray-900);
-            margin-bottom: var(--spacing-2);
+        .login-header h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
         }
 
-        .login-subtitle {
-            color: var(--gray-700);
-            font-size: var(--font-size-base);
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .error-message,
+        .success-message {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #16a34a;
         }
 
         .login-form {
-            display: grid;
-            gap: var(--spacing-6);
+            margin-bottom: 2rem;
         }
 
         .form-group {
-            position: relative;
+            margin-bottom: 1.5rem;
         }
 
         .form-label {
             display: block;
-            font-size: var(--font-size-sm);
-            font-weight: var(--font-weight-medium);
-            color: var(--gray-700);
-            margin-bottom: var(--spacing-2);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
         }
 
         .form-input {
             width: 100%;
-            padding: var(--spacing-4);
-            border: 2px solid var(--gray-200);
-            border-radius: var(--radius-lg);
-            font-size: var(--font-size-base);
-            transition: all var(--transition-fast);
-            background: var(--gray-50);
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: var(--background);
         }
 
         .form-input:focus {
             outline: none;
-            border-color: var(--primary-500);
-            background: white;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
-        .form-input:valid {
-            border-color: var(--success-500);
+        .form-input::placeholder {
+            color: var(--text-muted);
         }
 
-        .form-input-icon {
-            position: absolute;
-            left: var(--spacing-4);
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--gray-600);
-            pointer-events: none;
+        .form-actions {
+            margin-top: 2rem;
         }
 
-        .form-input.has-icon {
-            padding-left: var(--spacing-10);
-        }
-
-        .password-toggle {
-            position: absolute;
-            right: var(--spacing-4);
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--gray-600);
-            cursor: pointer;
-            font-size: var(--font-size-lg);
-        }
-
-        .password-toggle:hover {
-            color: var(--gray-800);
-        }
-
-        .form-options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: var(--font-size-sm);
-        }
-
-        .remember-me {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-2);
-        }
-
-        .remember-me input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: var(--primary-500);
-        }
-
-        .forgot-password {
-            color: var(--primary-500);
-            text-decoration: none;
-            font-weight: var(--font-weight-medium);
-        }
-
-        .forgot-password:hover {
-            text-decoration: underline;
-        }
-
-        .login-button {
-            background: #2563eb;
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
             color: white;
             border: none;
-            padding: var(--spacing-4) var(--spacing-6);
-            border-radius: var(--radius-lg);
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-semibold);
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: all var(--transition-fast);
+            transition: all 0.2s ease;
             position: relative;
             overflow: hidden;
         }
 
-        .login-button:hover {
-            transform: translateY(-2px);
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
             box-shadow: var(--shadow-lg);
         }
 
-        .login-button:active {
+        .btn-primary:active {
             transform: translateY(0);
         }
 
-        .login-button:disabled {
-            opacity: 0.5;
+        .btn-primary.loading {
+            background: var(--secondary);
             cursor: not-allowed;
-            transform: none;
         }
 
-        .login-button .spinner {
-            display: none;
+        .btn-primary.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
             width: 20px;
             height: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
             border-top-color: white;
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            margin-right: var(--spacing-2);
         }
 
-        .login-button.loading .spinner {
-            display: inline-block;
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .demo-accounts {
-            margin-top: var(--spacing-8);
-            padding: var(--spacing-6);
-            background: var(--gray-50);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--gray-200);
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
         }
 
-        .demo-title {
-            font-size: var(--font-size-sm);
-            font-weight: var(--font-weight-semibold);
-            color: var(--gray-700);
-            margin-bottom: var(--spacing-4);
+        .demo-accounts h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
             text-align: center;
         }
 
-        .demo-accounts-grid {
+        .demo-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--spacing-3);
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
         }
 
         .demo-account {
-            padding: var(--spacing-3);
-            background: white;
-            border: 1px solid var(--gray-200);
-            border-radius: var(--radius-lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
             cursor: pointer;
-            transition: all var(--transition-fast);
+            transition: all 0.2s ease;
             text-align: center;
         }
 
         .demo-account:hover {
-            border-color: var(--primary-300);
-            background: var(--primary-50);
+            background: var(--surface-light);
+            border-color: var(--primary);
             transform: translateY(-1px);
+            box-shadow: var(--shadow);
         }
 
         .demo-role {
-            font-size: var(--font-size-xs);
-            font-weight: var(--font-weight-semibold);
-            color: var(--primary-600);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
         }
 
-        .demo-username {
-            font-size: var(--font-size-sm);
-            color: var(--gray-700);
-            margin-top: var(--spacing-1);
-        }
-
-        .error-message {
-            background: var(--error-50);
-            color: var(--error-700);
-            border: 1px solid var(--error-200);
-            padding: var(--spacing-4);
-            border-radius: var(--radius-lg);
-            font-size: var(--font-size-sm);
-            margin-top: var(--spacing-4);
-            display: none;
-        }
-
-        .success-message {
-            background: var(--success-50);
-            color: var(--success-700);
-            border: 1px solid var(--success-200);
-            padding: var(--spacing-4);
-            border-radius: var(--radius-lg);
-            font-size: var(--font-size-sm);
-            margin-top: var(--spacing-4);
-            display: none;
-        }
-
-        .theme-toggle {
-            position: fixed;
-            top: var(--spacing-6);
-            right: var(--spacing-6);
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid var(--gray-200);
-            border-radius: var(--radius-full);
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all var(--transition-fast);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-        }
-
-        .theme-toggle:hover {
-            background: white;
-            box-shadow: var(--shadow-md);
-        }
-
-        /* Dark Mode */
-        [data-theme="dark"] .login-layout {
-            background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
-        }
-
-        [data-theme="dark"] .login-form-section {
-            background: var(--gray-800);
-        }
-
-        [data-theme="dark"] .login-title {
-            color: var(--gray-100);
-        }
-
-        [data-theme="dark"] .login-subtitle,
-        [data-theme="dark"] .form-label {
-            color: var(--gray-300);
-        }
-
-        [data-theme="dark"] .form-input {
-            background: var(--gray-700);
-            border-color: var(--gray-600);
-            color: var(--gray-100);
-        }
-
-        [data-theme="dark"] .form-input:focus {
-            background: var(--gray-600);
-            border-color: var(--primary-400);
-        }
-
-        [data-theme="dark"] .demo-accounts {
-            background: var(--gray-700);
-            border-color: var(--gray-600);
-        }
-
-        [data-theme="dark"] .demo-account {
-            background: var(--gray-600);
-            border-color: var(--gray-500);
-        }
-
-        [data-theme="dark"] .demo-account:hover {
-            background: var(--gray-500);
-            border-color: var(--primary-400);
-        }
-
-        [data-theme="dark"] .demo-username {
-            color: var(--gray-200);
-        }
-
-        [data-theme="dark"] .theme-toggle {
-            background: rgba(0, 0, 0, 0.5);
-            border-color: var(--gray-600);
-            color: var(--gray-300);
-        }
-
-        [data-theme="dark"] .theme-toggle:hover {
-            background: var(--gray-700);
-            color: white;
-        }
-
-        /* Animations */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fade-in-up {
-            animation: fadeInUp 0.6s ease-out;
+        .demo-credentials {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
         }
 
         /* Responsive Design */
-        @media (max-width: 1024px) {
-            .login-layout {
+        @media (max-width: 768px) {
+            .login-container {
                 grid-template-columns: 1fr;
-                align-items: stretch;
+                max-width: 400px;
+                min-height: auto;
             }
 
-            .login-hero {
-                padding: var(--spacing-6);
-                min-height: 40vh;
+            .login-left {
+                padding: 2rem;
+                text-align: center;
             }
 
-            .login-form-section {
-                min-height: 60vh;
+            .welcome-text h1 {
+                font-size: 1.875rem;
             }
 
-            .hero-logo {
-                font-size: 3rem;
+            .login-right {
+                padding: 2rem;
             }
 
-            .hero-title {
-                font-size: var(--font-size-2xl);
+            .demo-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 768px) {
-            .login-form-section {
-                padding: var(--spacing-6);
-            }
+        /* Animations */
+        .login-container {
+            animation: fadeInScale 0.5s ease-out;
+        }
 
-            .demo-accounts-grid {
-                grid-template-columns: 1fr;
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
             }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
 
-            .theme-toggle {
-                top: var(--spacing-4);
-                right: var(--spacing-4);
-                width: 40px;
-                height: 40px;
+        .features-list li {
+            animation: slideInLeft 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .features-list li:nth-child(1) { animation-delay: 0.1s; }
+        .features-list li:nth-child(2) { animation-delay: 0.2s; }
+        .features-list li:nth-child(3) { animation-delay: 0.3s; }
+        .features-list li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
             }
         }
     </style>
 </head>
 <body>
-    <!-- Skip Navigation Link for Screen Readers -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    
-    <div class="login-layout">
-        <!-- Hero Section -->
-        <div class="login-hero" role="banner" aria-label="Welcome banner">
-            <div class="hero-content animate-fade-in-up">
-                <div class="hero-logo" aria-hidden="true">🛡️</div>
-                <h1 class="hero-title">Incident Management</h1>
-                <p class="hero-subtitle">Streamline your incident response with our comprehensive management platform</p>
+    <div class="login-container">
+        <!-- Left Side - Branding -->
+        <div class="login-left">
+            <div class="logo-section">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <div class="logo-text">IncidentPro</div>
+                </div>
                 
-                <div class="hero-features" role="list" aria-label="Platform features">
-                    <div class="hero-feature" role="listitem">
-                        <span class="hero-feature-icon" aria-hidden="true">⚡</span>
-                        <div>
-                            <strong>Fast Response</strong>
-                            <div style="font-size: var(--font-size-sm); opacity: 0.8;">Quick incident tracking and resolution</div>
-                        </div>
+                <div class="welcome-text">
+                    <h1>Welcome to our Incident Management Platform</h1>
+                    <p>Streamline your incident response with powerful analytics, real-time monitoring, and collaborative tools.</p>
+                </div>
+
+                <ul class="features-list">
+                    <li>
+                        <div class="feature-icon">⚡</div>
+                        <span>Lightning-fast incident resolution</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">📊</div>
+                        <span>Advanced analytics and reporting</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">🔒</div>
+                        <span>Enterprise-grade security</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">👥</div>
+                        <span>Team collaboration tools</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-right">
+            <div class="login-header">
+                <h2>Sign in to your account</h2>
+                <p>Enter your credentials to access the platform</p>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="Enter your username"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="loginButton">
+                        Sign In
+                    </button>
+                </div>
+            </form>
+
+            <div class="demo-accounts">
+                <h3>Demo Accounts</h3>
+                <div class="demo-grid">
+                    <div class="demo-account" onclick="fillCredentials('admin', 'admin123')">
+                        <div class="demo-role">Administrator</div>
+                        <div class="demo-credentials">admin / admin123</div>
                     </div>
-                    <div class="hero-feature" role="listitem">
-                        <span class="hero-feature-icon" aria-hidden="true">📊</span>
-                        <div>
-                            <strong>Analytics</strong>
-                            <div style="font-size: var(--font-size-sm); opacity: 0.8;">Comprehensive reporting and insights</div>
-                        </div>
+                    <div class="demo-account" onclick="fillCredentials('manager', 'manager123')">
+                        <div class="demo-role">Manager</div>
+                        <div class="demo-credentials">manager / manager123</div>
                     </div>
-                    <div class="hero-feature" role="listitem">
-                        <span class="hero-feature-icon" aria-hidden="true">🔒</span>
-                        <div>
-                            <strong>Secure</strong>
-                            <div style="font-size: var(--font-size-sm); opacity: 0.8;">Enterprise-grade security</div>
-                        </div>
+                    <div class="demo-account" onclick="fillCredentials('support', 'support123')">
+                        <div class="demo-role">Support Agent</div>
+                        <div class="demo-credentials">support / support123</div>
+                    </div>
+                    <div class="demo-account" onclick="fillCredentials('analyst', 'analyst123')">
+                        <div class="demo-role">Data Analyst</div>
+                        <div class="demo-credentials">analyst / analyst123</div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- Login Form Section -->
-        <main class="login-form-section" id="main-content" role="main" aria-label="Login form">
-            <div class="login-form-container animate-fade-in-up" style="animation-delay: 0.2s;">
-                <div class="login-header">
-                    <h2 class="login-title">Welcome Back</h2>
-                    <p class="login-subtitle">Sign in to your account to continue</p>
-                </div>
-
-                <form class="login-form" id="loginForm" novalidate>
-                    <div class="form-group">
-                        <label class="form-label" for="username">Username</label>
-                        <div style="position: relative;">
-                            <span class="form-input-icon" aria-hidden="true">👤</span>
-                            <input 
-                                type="text" 
-                                id="username" 
-                                name="username" 
-                                class="form-input has-icon" 
-                                placeholder="Enter your username"
-                                required
-                                autocomplete="username"
-                                aria-describedby="username-error"
-                                aria-invalid="false"
-                            >
-                            <div id="username-error" class="form-error" style="display: none;" role="alert"></div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="password">Password</label>
-                        <div style="position: relative;">
-                            <span class="form-input-icon" aria-hidden="true">🔒</span>
-                            <input 
-                                type="password" 
-                                id="password" 
-                                name="password" 
-                                class="form-input has-icon" 
-                                placeholder="Enter your password"
-                                required
-                                autocomplete="current-password"
-                                aria-describedby="password-error"
-                                aria-invalid="false"
-                            >
-                            <button 
-                                type="button" 
-                                class="password-toggle" 
-                                onclick="togglePassword()"
-                                aria-label="Toggle password visibility"
-                                aria-pressed="false"
-                            >
-                                👁️
-                            </button>
-                            <div id="password-error" class="form-error" style="display: none;" role="alert"></div>
-                        </div>
-                    </div>
-
-                    <div class="form-options">
-                        <label class="remember-me">
-                            <input type="checkbox" id="rememberMe" name="rememberMe" aria-describedby="remember-me-desc">
-                            <span>Remember me</span>
-                            <span id="remember-me-desc" class="sr-only">Keep me signed in on this device</span>
-                        </label>
-                        <a href="#" class="forgot-password" onclick="showForgotPassword()" aria-describedby="forgot-password-desc">Forgot password?</a>
-                        <span id="forgot-password-desc" class="sr-only">Opens password recovery assistance</span>
-                    </div>
-
-                    <button type="submit" class="login-button" id="loginButton" aria-describedby="login-button-desc">
-                        <span class="spinner" aria-hidden="true"></span>
-                        <span class="button-text">Sign In</span>
-                        <span id="login-button-desc" class="sr-only">Submit login form to access your account</span>
-                    </button>
-
-                    <div class="error-message" id="errorMessage" role="alert" aria-live="polite"></div>
-                    <div class="success-message" id="successMessage" role="alert" aria-live="polite"></div>
-                </form>
-
-                <!-- Demo Accounts -->
-                <div class="demo-accounts" role="region" aria-label="Demo accounts for testing">
-                    <div class="demo-title">🎭 Quick Login - Demo Accounts</div>
-                    <div class="demo-accounts-grid" role="list">
-                        <button type="button" class="demo-account" onclick="loginAs('admin', 'admin123')" role="listitem" aria-label="Login as Administrator demo account">
-                            <div class="demo-role">Administrator</div>
-                            <div class="demo-username">admin</div>
-                        </button>
-                        <button type="button" class="demo-account" onclick="loginAs('manager1', 'manager123')" role="listitem" aria-label="Login as Manager demo account">
-                            <div class="demo-role">Manager</div>
-                            <div class="demo-username">manager1</div>
-                        </button>
-                        <button type="button" class="demo-account" onclick="loginAs('support1', 'support123')" role="listitem" aria-label="Login as Support demo account">
-                            <div class="demo-role">Support</div>
-                            <div class="demo-username">support1</div>
-                        </button>
-                        <button type="button" class="demo-account" onclick="loginAs('analyst1', 'analyst123')" role="listitem" aria-label="Login as Analyst demo account">
-                            <div class="demo-role">Analyst</div>
-                            <div class="demo-username">analyst1</div>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </main>
     </div>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle between light and dark theme" aria-pressed="false">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-    </button>
-
     <script>
-        // Initialize theme
-        function initializeTheme() {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            updateThemeIcon();
-        }
-
-        function toggleTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon();
-            
-            // Update ARIA pressed state
-            const toggle = document.getElementById('themeToggle');
-            toggle.setAttribute('aria-pressed', newTheme === 'dark');
-        }
-
-        function updateThemeIcon() {
-            const theme = document.documentElement.getAttribute('data-theme');
-            const icon = document.getElementById('themeIcon');
-            const toggle = document.getElementById('themeToggle');
-            
-            if (theme === 'dark') {
-                icon.textContent = '☀️';
-                toggle.setAttribute('aria-label', 'Switch to light theme');
-            } else {
-                icon.textContent = '🌙';
-                toggle.setAttribute('aria-label', 'Switch to dark theme');
-            }
-        }
-
-        function togglePassword() {
-            const passwordInput = document.getElementById('password');
-            const toggleButton = passwordInput.nextElementSibling;
-            
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                toggleButton.textContent = '🙈';
-                toggleButton.setAttribute('aria-label', 'Hide password');
-                toggleButton.setAttribute('aria-pressed', 'true');
-            } else {
-                passwordInput.type = 'password';
-                toggleButton.textContent = '👁️';
-                toggleButton.setAttribute('aria-label', 'Show password');
-                toggleButton.setAttribute('aria-pressed', 'false');
-            }
-        }
-
-        function showMessage(message, type = 'error') {
-            const errorElement = document.getElementById('errorMessage');
-            const successElement = document.getElementById('successMessage');
-            
-            // Hide both first
-            errorElement.style.display = 'none';
-            successElement.style.display = 'none';
-            
-            if (type === 'error') {
-                errorElement.textContent = message;
-                errorElement.style.display = 'block';
-                // Announce to screen readers
-                errorElement.setAttribute('aria-live', 'assertive');
-            } else {
-                successElement.textContent = message;
-                successElement.style.display = 'block';
-                // Announce to screen readers
-                successElement.setAttribute('aria-live', 'polite');
-            }
-            
-            // Auto-hide after 5 seconds
-            setTimeout(() => {
-                errorElement.style.display = 'none';
-                successElement.style.display = 'none';
-            }, 5000);
-        }
-
-        function setLoading(loading) {
-            const button = document.getElementById('loginButton');
-            const buttonText = button.querySelector('.button-text');
-            
-            if (loading) {
-                button.classList.add('loading');
-                button.disabled = true;
-                buttonText.textContent = 'Signing In...';
-            } else {
-                button.classList.remove('loading');
-                button.disabled = false;
-                buttonText.textContent = 'Sign In';
-            }
-        }
-
-        function loginAs(username, password) {
+        // Fill demo credentials
+        function fillCredentials(username, password) {
             document.getElementById('username').value = username;
             document.getElementById('password').value = password;
-            document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            document.getElementById('username').focus();
+            hideMessages();
         }
 
-        function showForgotPassword() {
-            showMessage('Password recovery feature coming soon! Use demo accounts for now.', 'success');
+        // Show message functions
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            successDiv.style.display = 'none';
         }
 
-        // Form submission
+        function showSuccess(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+        }
+
+        function hideMessages() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // Login form handling
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            const username = document.getElementById('username').value;
+            hideMessages();
+
+            const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value;
-            const rememberMe = document.getElementById('rememberMe').checked;
-            
+            const loginButton = document.getElementById('loginButton');
+
             if (!username || !password) {
-                showMessage('Please enter both username and password.');
+                showError('Please enter both username and password.');
                 return;
             }
-            
-            setLoading(true);
-            
+
+            // Show loading state
+            loginButton.classList.add('loading');
+            loginButton.textContent = '';
+
             try {
                 const response = await fetch('/api/login', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
+                        'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ username, password, rememberMe })
+                    body: JSON.stringify({ username, password })
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (response.ok && data.success) {
-                    showMessage('Login successful! Redirecting...', 'success');
+                    showSuccess(data.message || 'Login successful! Redirecting...');
                     
-                    // Store user preference if remember me is checked
-                    if (rememberMe) {
-                        localStorage.setItem('incidentManagementUser', JSON.stringify({
-                            username: data.user.username,
-                            lastLogin: new Date().toISOString()
-                        }));
+                    // Determine redirect based on role
+                    let redirectUrl = '/admin_dashboard.html';
+                    if (data.user && data.user.role) {
+                        const role = data.user.role.toLowerCase();
+                        if (role.includes('admin')) {
+                            redirectUrl = '/admin_dashboard.html';
+                        } else if (role.includes('manager')) {
+                            redirectUrl = '/admin_dashboard.html';
+                        } else if (role.includes('support')) {
+                            redirectUrl = '/chat_modern.html';
+                        } else if (role.includes('analyst')) {
+                            redirectUrl = '/chat_modern.html';
+                        }
                     }
                     
-                    // Redirect based on role
+                    // Redirect after a short delay
                     setTimeout(() => {
-                        if (data.user.role === 'Administrator') {
-                            window.location.href = '/admin_dashboard.html';
-                        } else {
-                            window.location.href = '/chat_modern.html';
-                        }
-                    }, 1000);
+                        window.location.href = redirectUrl;
+                    }, 1500);
                 } else {
-                    showMessage(data.error || 'Login failed. Please check your credentials.');
+                    showError(data.message || 'Invalid username or password.');
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                showMessage('Connection error. Please try again.');
+                showError('Connection error. Please try again.');
             } finally {
-                setLoading(false);
+                // Reset button state
+                loginButton.classList.remove('loading');
+                loginButton.textContent = 'Sign In';
             }
         });
 
-        // Auto-fill from localStorage if remember me was checked
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeTheme();
-            
-            const savedUser = localStorage.getItem('incidentManagementUser');
-            if (savedUser) {
-                try {
-                    const userData = JSON.parse(savedUser);
-                    document.getElementById('username').value = userData.username;
-                    document.getElementById('rememberMe').checked = true;
-                } catch (e) {
-                    console.log('Error parsing saved user data');
-                }
-            }
-            
-            // Focus on first empty field
-            const usernameInput = document.getElementById('username');
-            const passwordInput = document.getElementById('password');
-            
-            if (!usernameInput.value) {
-                usernameInput.focus();
-            } else if (!passwordInput.value) {
-                passwordInput.focus();
-            }
-        });
-
-        // Keyboard shortcuts
+        // Add enter key support for demo accounts
         document.addEventListener('keydown', function(e) {
-            // Alt + T for theme toggle
-            if (e.altKey && e.key === 't') {
-                e.preventDefault();
-                toggleTheme();
+            if (e.key === 'Enter' && e.target.classList.contains('demo-account')) {
+                e.target.click();
             }
+        });
+
+        // Focus management
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('username').focus();
         });
     </script>
 </body>
