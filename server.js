@@ -45,13 +45,13 @@ if (fs.existsSync(uploadsDir)) {
 }
 const upload = multer({ dest: uploadsDir });
 
-// configure pg Pool explicitly
+// configure pg Pool using environment variables
 const pool = new Pool({
-  host: 'localhost',
-  user: process.env.USER || 'manikandank',
-  password: '',
-  database: 'incidents_db',
-  port: 5432,
+  host: process.env.PGHOST || 'localhost',
+  user: process.env.PGUSER || 'postgres',
+  password: process.env.PGPASSWORD || '',
+  database: process.env.PGDATABASE || 'incidents_db',
+  port: parseInt(process.env.PGPORT) || 5432,
 });
 
 // quick DB connect check
