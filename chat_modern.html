@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Analytics - Modern Chat Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Modern Layout */
+        .app-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .nav-brand::before {
+            content: "📊";
+            font-size: 1.5rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .user-profile:hover {
+            background: #e2e8f0;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 300px 1fr 280px;
+            min-height: 0;
+        }
+
+        /* Left Sidebar - Quick Actions */
+        .left-sidebar {
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .quick-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .quick-action-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Chat Area */
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .chat-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .chat-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            min-height: 400px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: #f8fafc;
+            border-radius: 1rem;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .welcome-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .welcome-text {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .suggested-questions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .suggestion-btn {
+            padding: 0.75rem 1rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .suggestion-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        /* Message Styles */
+        .message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .message.assistant .message-avatar {
+            background: #10b981;
+            color: white;
+        }
+
+        .message-content {
+            flex: 1;
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            max-width: 70%;
+        }
+
+        .message.user .message-content {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        /* Chat Input */
+        .chat-input-area {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            font-size: 1rem;
+            resize: none;
+            max-height: 120px;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .send-btn {
+            padding: 1rem 1.5rem;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .send-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .send-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Right Sidebar - Stats */
+        .right-sidebar {
+            background: white;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3b82f6;
+            display: block;
+        }
+
+        .stat-label {
+            color: #475569;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: #e2e8f0;
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e2e8f0;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 250px 1fr 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .left-sidebar,
+            .right-sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                Incident Analytics
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="left-sidebar">
+                <div class="sidebar-section">
+                    <h3 class="section-title">Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="askQuestion('How many total incidents?')">
+                            <span>📊</span> Total Incidents
+                        </button>
+                        <button class="quick-action-btn" onclick="askQuestion('Show high priority incidents')">
+                            <span>🔥</span> High Priority
+                        </button>
+                        <button class="quick-action-btn" onclick="askQuestion('What is the average resolution time?')">
+                            <span>⏱️</span> Avg Resolution
+                        </button>
+                        <button class="quick-action-btn" onclick="askQuestion('Show incidents by category')">
+                            <span>📂</span> By Category
+                        </button>
+                        <button class="quick-action-btn" onclick="askQuestion('Recent incidents this week')">
+                            <span>📅</span> This Week
+                        </button>
+                        <button class="quick-action-btn" onclick="askQuestion('Show open incidents')">
+                            <span>🔓</span> Open Issues
+                        </button>
+                        <button class="quick-action-btn" onclick="askQuestion('Team performance stats')">
+                            <span>👥</span> Team Stats
+                        </button>
+                        <button class="quick-action-btn" onclick="askQuestion('Monthly trend analysis')">
+                            <span>📈</span> Trends
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="section-title">Navigation</h3>
+                    <div class="quick-actions">
+                        <a href="/upload_modern.html" class="quick-action-btn">
+                            <span>📤</span> Upload Data
+                        </a>
+                        <a href="/admin_dashboard.html" class="quick-action-btn">
+                            <span>⚙️</span> Admin Panel
+                        </a>
+                        <a href="/login_modern.html" class="quick-action-btn">
+                            <span>🔐</span> Logout
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area">
+                <div class="chat-header">
+                    <h1 class="chat-title">Analytics Assistant</h1>
+                    <p class="chat-subtitle">Ask me anything about your incident data</p>
+                </div>
+
+                <div class="chat-messages" id="messages">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">🤖</div>
+                        <h2 class="welcome-title">Welcome to Incident Analytics!</h2>
+                        <p class="welcome-text">I'm here to help you analyze your incident data. Ask me questions or use the quick actions on the left.</p>
+                        
+                        <div class="suggested-questions">
+                            <button class="suggestion-btn" onclick="askQuestion('How many incidents do we have?')">
+                                How many incidents?
+                            </button>
+                            <button class="suggestion-btn" onclick="askQuestion('Show priority breakdown')">
+                                Priority breakdown
+                            </button>
+                            <button class="suggestion-btn" onclick="askQuestion('Average resolution time?')">
+                                Resolution time
+                            </button>
+                            <button class="suggestion-btn" onclick="askQuestion('Recent trends?')">
+                                Recent trends
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="input-container">
+                        <textarea 
+                            class="chat-input" 
+                            id="messageInput" 
+                            placeholder="Ask about incidents, statistics, trends..." 
+                            rows="1"
+                            onkeypress="handleKeyPress(event)"
+                        ></textarea>
+                        <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                            <span>Send</span>
+                            <span>📤</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <div class="sidebar-section">
+                    <h3 class="section-title">Live Statistics</h3>
+                    <div class="stats-grid" id="statsGrid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalIncidents">--</span>
+                            <div class="stat-label">Total Incidents</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="openIncidents">--</span>
+                            <div class="stat-label">Open</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="highPriority">--</span>
+                            <div class="stat-label">High Priority</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="avgResolution">--</span>
+                            <div class="stat-label">Avg Resolution (days)</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="thisWeek">--</span>
+                            <div class="stat-label">This Week</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        let isLoading = false;
+
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // Load stats on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+        });
+
+        async function loadStats() {
+            try {
+                // Load each stat individually for better UX
+                const stats = [
+                    { query: 'total incidents', element: 'totalIncidents' },
+                    { query: 'open incidents', element: 'openIncidents' },
+                    { query: 'high priority incidents', element: 'highPriority' },
+                    { query: 'average resolution time', element: 'avgResolution' },
+                    { query: 'incidents this week', element: 'thisWeek' }
+                ];
+
+                for (const stat of stats) {
+                    try {
+                        const response = await fetch('/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ message: stat.query })
+                        });
+                        const data = await response.json();
+                        
+                        // Extract number from response
+                        const number = extractNumber(data.response);
+                        document.getElementById(stat.element).textContent = number;
+                    } catch (err) {
+                        document.getElementById(stat.element).textContent = 'N/A';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        function extractNumber(text) {
+            const match = text.match(/\d+/);
+            return match ? match[0] : '0';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function askQuestion(question) {
+            document.getElementById('messageInput').value = question;
+            sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message || isLoading) return;
+
+            isLoading = true;
+            updateSendButton(true);
+
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Add loading message
+            const loadingId = addMessage('', 'assistant', true);
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+                
+                // Remove loading message and add actual response
+                removeMessage(loadingId);
+                addMessage(data.response, 'assistant');
+                
+                // Update stats if relevant
+                if (message.toLowerCase().includes('total') || 
+                    message.toLowerCase().includes('count') ||
+                    message.toLowerCase().includes('how many')) {
+                    setTimeout(loadStats, 1000);
+                }
+
+            } catch (error) {
+                removeMessage(loadingId);
+                addMessage('Sorry, I encountered an error. Please try again.', 'assistant');
+            }
+
+            isLoading = false;
+            updateSendButton(false);
+        }
+
+        function addMessage(text, sender, loading = false) {
+            const messagesContainer = document.getElementById('messages');
+            const messageId = 'msg-' + Date.now();
+            
+            // Remove welcome message if it exists
+            const welcome = messagesContainer.querySelector('.welcome-message');
+            if (welcome) welcome.remove();
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.id = messageId;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = sender === 'user' ? 'Y' : '🤖';
+
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            
+            if (loading) {
+                content.innerHTML = '<div class="loading"><div class="spinner"></div>Analyzing...</div>';
+            } else {
+                content.textContent = text;
+            }
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            messagesContainer.appendChild(messageDiv);
+
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            return messageId;
+        }
+
+        function removeMessage(messageId) {
+            const message = document.getElementById(messageId);
+            if (message) message.remove();
+        }
+
+        function updateSendButton(loading) {
+            const btn = document.getElementById('sendBtn');
+            btn.disabled = loading;
+            btn.innerHTML = loading ? 
+                '<div class="loading"><div class="spinner"></div>Sending</div>' : 
+                '<span>Send</span><span>📤</span>';
+        }
+
+        function toggleTheme() {
+            // Theme toggle functionality can be added here
+            console.log('Theme toggle clicked');
+        }
+    </script>
+</body>
+</html>
