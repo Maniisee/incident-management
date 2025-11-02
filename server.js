@@ -438,10 +438,10 @@ app.post('/api/chat', requireAuth, async (req, res) => {
       
     } else if (messageLower.includes('recent') || messageLower.includes('latest')) {
       const { rows } = await pool.query(
-        `SELECT incident_id, summary as title, application_name as category, priority, status, 
-                assignee as assigned_to, opened_time as created_date
+        `SELECT incident_id, title, category, priority, status, 
+                assigned_to, created_date
          FROM incidents 
-         ORDER BY opened_time DESC 
+         ORDER BY created_date DESC 
          LIMIT 5`
       );
       response = `Latest 5 incidents:`;
