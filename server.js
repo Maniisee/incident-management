@@ -450,33 +450,51 @@ app.post('/api/chat', requireAuth, async (req, res) => {
     } else if (messageLower.includes('today')) {
       const { rows } = await pool.query(
         `SELECT COUNT(*) as count FROM incidents 
-         WHERE DATE(opened_time) = CURRENT_DATE`
+         WHERE DATE(created_date) = CURRENT_DATE`
       );
       response = `Incidents opened today: ${rows[0].count}`;
       
-    } else if (messageLower.includes('this week')) {
+    } else if (messageLower.includes('this week') || messageLower.includes('recent')) {
       const { rows } = await pool.query(
         `SELECT COUNT(*) as count FROM incidents 
-         WHERE opened_time >= DATE_TRUNC('week', CURRENT_DATE)`
+         WHERE created_date >= DATE_TRUNC('week', CURRENT_DATE)`
       );
       response = `Incidents opened this week: ${rows[0].count}`;
       
     } else if (messageLower.includes('this month')) {
       const { rows } = await pool.query(
         `SELECT COUNT(*) as count FROM incidents 
-         WHERE EXTRACT(MONTH FROM opened_time) = EXTRACT(MONTH FROM CURRENT_DATE) 
-         AND EXTRACT(YEAR FROM opened_time) = EXTRACT(YEAR FROM CURRENT_DATE)`
+         WHERE EXTRACT(MONTH FROM created_date) = EXTRACT(MONTH FROM CURRENT_DATE) 
+         AND EXTRACT(YEAR FROM created_date) = EXTRACT(YEAR FROM CURRENT_DATE)`
       );
       response = `Incidents opened this month: ${rows[0].count}`;
       
     } else if (messageLower.includes('average') && messageLower.includes('resolution')) {
       const { rows } = await pool.query(
-        `SELECT AVG(EXTRACT(EPOCH FROM (resolved_time - opened_time))/3600) as avg_hours
+        `SELECT AVG(EXTRACT(EPOCH FROM (updated_date - created_date))/3600) as avg_hours
          FROM incidents 
-         WHERE resolved_time IS NOT NULL AND opened_time IS NOT NULL`
+         WHERE updated_date IS NOT NULL AND created_date IS NOT NULL AND status LIKE '%closed%'`
       );
       const avgHours = rows[0].avg_hours ? Math.round(rows[0].avg_hours * 100) / 100 : 0;
-      response = `Average resolution time: ${avgHours} hours`;
+      response = `Average resolution time: ${avgHours} hours (based on closed incidents)`;
+      
+    } else if ((messageLower.includes('team') && messageLower.includes('performance')) || messageLower.includes('assignee')) {
+      const { rows } = await pool.query(
+        `SELECT assigned_to, 
+                COUNT(*) as total_incidents,
+                COUNT(CASE WHEN LOWER(status) LIKE '%closed%' THEN 1 END) as closed_incidents,
+                COUNT(CASE WHEN LOWER(status) LIKE '%open%' THEN 1 END) as open_incidents
+         FROM incidents 
+         WHERE assigned_to IS NOT NULL AND assigned_to != '' 
+         GROUP BY assigned_to 
+         ORDER BY total_incidents DESC`
+      );
+      if (rows.length > 0) {
+        const teamStats = rows.map(r => `${r.assigned_to}: ${r.total_incidents} total (${r.closed_incidents} closed, ${r.open_incidents} open)`).join('\n• ');
+        response = `Team performance stats:\n• ${teamStats}`;
+      } else {
+        response = "No team assignment data found.";
+      }
       
     } else if (messageLower.includes('priority') && messageLower.includes('breakdown')) {
       const { rows } = await pool.query(
@@ -526,19 +544,19 @@ app.post('/api/chat', requireAuth, async (req, res) => {
       // Fallback to general search
       const searchTerms = messageLower.split(' ').filter(term => term.length > 2);
       const searchQuery = `
-        SELECT incident_id, summary as title, description, application_name as category, priority, status, 
-               assignee as assigned_to, opened_time as created_date
+        SELECT incident_id, title, description, category, priority, status, 
+               assigned_to, created_date
         FROM incidents 
         WHERE (
           ${searchTerms.map((_, i) => `(
-            LOWER(summary) LIKE $${i * 2 + 1} OR 
+            LOWER(title) LIKE $${i * 2 + 1} OR 
             LOWER(description) LIKE $${i * 2 + 2} OR
-            LOWER(application_name) LIKE $${i * 2 + 1} OR
+            LOWER(category) LIKE $${i * 2 + 1} OR
             LOWER(priority) LIKE $${i * 2 + 2} OR
             LOWER(status) LIKE $${i * 2 + 1}
           )`).join(' OR ')}
         )
-        ORDER BY opened_time DESC 
+        ORDER BY created_date DESC 
         LIMIT 10
       `;
       
