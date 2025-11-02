@@ -211,10 +211,10 @@ app.get('/api/stats', requireAuth, async (req, res) => {
     
     // Get category breakdown
     const categoryQuery = `
-      SELECT application_name as category, COUNT(*) as count 
+      SELECT category, COUNT(*) as count 
       FROM incidents 
-      WHERE application_name IS NOT NULL AND application_name != '' 
-      GROUP BY application_name 
+      WHERE category IS NOT NULL AND category != '' 
+      GROUP BY category 
       ORDER BY count DESC 
       LIMIT 10
     `;
@@ -332,7 +332,7 @@ app.post('/api/chat', requireAuth, async (req, res) => {
         
         const { rows } = await pool.query(
           `SELECT COUNT(*) as count FROM incidents 
-           WHERE EXTRACT(MONTH FROM opened_time) = $1 AND EXTRACT(YEAR FROM opened_time) = $2`,
+           WHERE EXTRACT(MONTH FROM created_date) = $1 AND EXTRACT(YEAR FROM created_date) = $2`,
           [monthNum, year]
         );
         response = `Total incidents in ${monthMatch[0]} ${year}: ${rows[0].count}`;
@@ -354,7 +354,7 @@ app.post('/api/chat', requireAuth, async (req, res) => {
         
         const { rows } = await pool.query(
           `SELECT COUNT(*) as count FROM incidents 
-           WHERE EXTRACT(MONTH FROM opened_time) = $1 AND EXTRACT(YEAR FROM opened_time) = $2`,
+           WHERE EXTRACT(MONTH FROM created_date) = $1 AND EXTRACT(YEAR FROM created_date) = $2`,
           [monthNum + 1, year]
         );
         response = `Number of incidents in ${monthMatch[0]} ${year}: ${rows[0].count}`;
@@ -374,7 +374,7 @@ app.post('/api/chat', requireAuth, async (req, res) => {
         
         const { rows } = await pool.query(
           `SELECT COUNT(*) as count FROM incidents 
-           WHERE EXTRACT(MONTH FROM opened_time) = $1 AND EXTRACT(YEAR FROM opened_time) = $2`,
+           WHERE EXTRACT(MONTH FROM created_date) = $1 AND EXTRACT(YEAR FROM created_date) = $2`,
           [monthNum, year]
         );
         response = `Number of incidents in ${monthMatch[0]} ${year}: ${rows[0].count}`;
@@ -396,7 +396,7 @@ app.post('/api/chat', requireAuth, async (req, res) => {
       
     } else if (messageLower.includes('high priority') || (messageLower.includes('priority') && messageLower.includes('high'))) {
       const { rows } = await pool.query(
-        "SELECT COUNT(*) as count, incident_id, summary as title, application_name as category FROM incidents WHERE LOWER(priority) LIKE '%high%' GROUP BY incident_id, summary, application_name ORDER BY incident_id LIMIT 10"
+        "SELECT COUNT(*) as count, incident_id, title, category FROM incidents WHERE LOWER(priority) LIKE '%high%' GROUP BY incident_id, title, category ORDER BY incident_id LIMIT 10"
       );
       if (rows.length > 0) {
         response = `Number of high priority incidents: ${rows.length}`;
@@ -407,10 +407,10 @@ app.post('/api/chat', requireAuth, async (req, res) => {
       
     } else if (messageLower.includes('category') || messageLower.includes('application')) {
       const { rows } = await pool.query(
-        `SELECT application_name as category, COUNT(*) as count 
+        `SELECT category, COUNT(*) as count 
          FROM incidents 
-         WHERE application_name IS NOT NULL AND application_name != '' 
-         GROUP BY application_name 
+         WHERE category IS NOT NULL AND category != '' 
+         GROUP BY category 
          ORDER BY count DESC`
       );
       if (rows.length > 0) {
@@ -422,10 +422,10 @@ app.post('/api/chat', requireAuth, async (req, res) => {
       
     } else if (messageLower.includes('assignee') || messageLower.includes('assigned')) {
       const { rows } = await pool.query(
-        `SELECT assignee, COUNT(*) as count 
+        `SELECT assigned_to, COUNT(*) as count 
          FROM incidents 
-         WHERE assignee IS NOT NULL AND assignee != '' 
-         GROUP BY assignee 
+         WHERE assigned_to IS NOT NULL AND assigned_to != '' 
+         GROUP BY assigned_to 
          ORDER BY count DESC 
          LIMIT 10`
       );
